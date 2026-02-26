@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ladies of the Sea & Soulfood | Authentic Soul Food in Tampa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        soul: {
+                            50: '#fef7ee',
+                            100: '#fdedd3',
+                            200: '#f9d7a5',
+                            300: '#f5ba6d',
+                            400: '#f09432',
+                            500: '#ec7a12',
+                            600: '#dd5f0a',
+                            700: '#b7460c',
+                            800: '#923812',
+                            900: '#763010',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #f09432; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f5ba6d; }
+        
+        ::selection {
+            background: #ec7a12;
+            color: white;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #f09432, #ec7a12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.7) 50%, rgba(15,23,42,0.4) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-ocean-400 to-soul-500 flex items-center justify-center">
+                        <i data-lucide="waves" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight">Ladies of the Sea</span>
+                        <span class="block text-xs text-soul-400 font-medium">& Soulfood</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-slate-300 hover:text-white transition-colors">About Us</a>
+                    <a href="#menu" class="text-slate-300 hover:text-white transition-colors">Menu</a>
+                    <a href="#reviews" class="text-slate-300 hover:text-white transition-colors">Reviews</a>
+                    <a href="#contact" class="text-slate-300 hover:text-white transition-colors">Contact</a>
+                </div>
+                
+                <a href="#contact" class="hidden md:flex items-center gap-2 bg-gradient-to-r from-soul-500 to-soul-600 hover:from-soul-400 hover:to-soul-500 px-5 py-2.5 rounded-full font-semibold text-sm transition-all hover:scale-105">
+                    <i data-lucide="utensils" class="w-4 h-4"></i>
+                    Order Now
+                </a>
+                
+                <button class="md:hidden text-white" id="menuBtn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-slate-800 border-t border-white/10" id="mobileMenu">
+            <div class="px-6 py-4 flex flex-col gap-4">
+                <a href="#about" class="text-slate-300 hover:text-white transition-colors py-2">About Us</a>
+                <a href="#menu" class="text-slate-300 hover:text-white transition-colors py-2">Menu</a>
+                <a href="#reviews" class="text-slate-300 hover:text-white transition-colors py-2">Reviews</a>
+                <a href="#contact" class="text-slate-300 hover:text-white transition-colors py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://picsum.photos/seed/soulfood-oxtail/1920/1080" alt="Ladies of the Sea" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 md:py-0">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6 reveal">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm text-slate-300">Open Now · Black-Owned Business</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-6 reveal">
+                    Authentic <span class="gradient-text">Soul Food</span> in Tampa
+                </h1>
+                
+                <p class="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed reveal">
+                    From our famous Oxtail to homemade cornbread, we serve food made with love, seasoning, and tradition. Come enjoy true Southern hospitality.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 reveal">
+                    <a href="#menu" class="flex items-center justify-center gap-2 bg-gradient-to-r from-soul-500 to-soul-600 hover:from-soul-400 hover:to-soul-500 px-8 py-4 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-lg shadow-soul-500/30">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        View Menu
+                    </a>
+                    <a href="#contact" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 px-8 py-4 rounded-full font-semibold transition-all hover:scale-105">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        Get Directions
+                    </a>
+                </div>
+                
+                <!-- Real Rating -->
+                <div class="flex items-center gap-6 mt-12 reveal">
+                    <div class="flex items-center gap-3 bg-slate-800/80 px-4 py-3 rounded-xl border border-white/10">
+                        <div class="text-3xl font-bold">4.2</div>
+                        <div>
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-slate-500 fill-slate-500"></i>
+                            </div>
+                            <span class="text-xs text-slate-400">801 Google reviews</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 float-animation">
+            <i data-lucide="chevrons-down" class="w-8 h-8 text-slate-400"></i>
+        </div>
+    </section>
+
+    <!-- Popular Dishes Strip -->
+    <section class="bg-slate-800 border-y border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-6">
+                <span class="text-sm font-semibold text-slate-400 uppercase tracking-widest">Most Popular Items</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 bg-slate-700 rounded-full text-sm flex items-center gap-2">
+                    <span class="w-2 h-2 bg-yellow-400 rounded-full"></span> Mac & Cheese (56)
+                </span>
+                <span class="px-4 py-2 bg-slate-700 rounded-full text-sm flex items-center gap-2">
+                    <span class="w-2 h-2 bg-soul-400 rounded-full"></span> Oxtail (46)
+                </span>
+                <span class="px-4 py-2 bg-slate-700 rounded-full text-sm flex items-center gap-2">
+                    <span class="w-2 h-2 bg-ocean-400 rounded-full"></span> Cornbread (32)
+                </span>
+                <span class="px-4 py-2 bg-slate-700 rounded-full text-sm flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full"></span> Collard Greens (25)
+                </span>
+                <span class="px-4 py-2 bg-slate-700 rounded-full text-sm flex items-center gap-2">
+                    <span class="w-2 h-2 bg-pink-400 rounded-full"></span> Red Velvet (10)
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="inline-block text-soul-400 font-semibold text-sm tracking-widest uppercase mb-4">Our Story</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-6">
+                        Tradition, Flavor & <span class="gradient-text">Community</span>
+                    </h2>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                        Ladies of the Sea & Soulfood is a Black-owned business dedicated to serving authentic soul food to the Tampa community. Our kitchen is filled with seasoning, history, and recipes passed down through generations.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed mb-8">
+                        From our famous oxtail to perfectly fried catfish, every dish is prepared with fresh ingredients and plenty of love. Come enjoy Southern hospitality in a welcoming atmosphere.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-slate-800 rounded-2xl p-6 border border-white/10">
+                            <span class="text-4xl font-bold gradient-text">801+</span>
+                            <span class="block text-slate-400 mt-2">Google Reviews</span>
+                        </div>
+                        <div class="bg-slate-800 rounded-2xl p-6 border border-white/10">
+                            <span class="text-4xl font-bold text-ocean-400">4.2</span>
+                            <span class="block text-slate-400 mt-2">Star Rating</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/soulfood-plate/600/700" alt="Soul Food Dish" class="w-full rounded-3xl shadow-2xl object-cover h-[500px]">
+                        <div class="absolute -bottom-6 -right-6 bg-slate-800 rounded-2xl p-6 border border-white/10 shadow-xl">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-soul-400 to-soul-600 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Local Business</span>
+                                    <span class="block text-sm text-slate-400">Black-Owned Business</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block text-soul-400 font-semibold text-sm tracking-widest uppercase mb-4">Our Menu</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+                    Flavors That <span class="gradient-text">Captivate</span>
+                </h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    Classic Soul Food dishes prepared fresh every day.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Oxtail -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 card-hover reveal">
+                    <div class="relative h-56">
+                        <img src="https://picsum.photos/seed/oxtail-stew/400/300" alt="Oxtail" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-soul-500 px-3 py-1 rounded-full text-sm font-bold">
+                            Most Ordered
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">Oxtail</h3>
+                            <span class="text-xl font-bold text-soul-400">$$</span>
+                        </div>
+                        <p class="text-slate-400 mb-4">Slow-cooked oxtail in rich gravy and spices, served with yellow rice and collard greens.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500">
+                            <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i>
+                            <span>46 reviews mention this</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Catfish -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 card-hover reveal">
+                    <div class="relative h-56">
+                        <img src="https://picsum.photos/seed/fried-catfish/400/300" alt="Fried Catfish" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">Fried Catfish</h3>
+                            <span class="text-xl font-bold text-soul-400">$$</span>
+                        </div>
+                        <p class="text-slate-400 mb-4">Breaded and fried catfish fillet, seasoned Southern-style to perfection.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+                            <span>"Fried to perfection"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Turkey Wings -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 card-hover reveal">
+                    <div class="relative h-56">
+                        <img src="https://picsum.photos/seed/turkey-wings/400/300" alt="Turkey Wings" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-ocean-500 px-3 py-1 rounded-full text-sm font-bold">
+                            Recommended
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">Turkey Wings</h3>
+                            <span class="text-xl font-bold text-soul-400">$$</span>
+                        </div>
+                        <p class="text-slate-400 mb-4">Tender, juicy turkey wings served with yellow rice. "100% recommendable".</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500">
+                            <i data-lucide="thumbs-up" class="w-4 h-4 text-green-400"></i>
+                            <span>20 reviews mention turkey</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mac and Cheese -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 card-hover reveal">
+                    <div class="relative h-56">
+                        <img src="https://picsum.photos/seed/mac-cheese-soul/400/300" alt="Mac and Cheese" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">Mac & Cheese</h3>
+                            <span class="text-xl font-bold text-soul-400">$</span>
+                        </div>
+                        <p class="text-slate-400 mb-4">Creamy baked macaroni and cheese, the perfect side for any dish.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500">
+                            <i data-lucide="award" class="w-4 h-4 text-yellow-400"></i>
+                            <span>56 mentions · Most popular</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cornbread -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 card-hover reveal">
+                    <div class="relative h-56">
+                        <img src="https://picsum.photos/seed/cornbread-butter/400/300" alt="Cornbread" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">Cornbread</h3>
+                            <span class="text-xl font-bold text-soul-400">$</span>
+                        </div>
+                        <p class="text-slate-400 mb-4">Homemade sweet, buttery cornbread. "I want to come back for the cornbread!"</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500">
+                            <i data-lucide="heart" class="w-4 h-4 text-red-400"></i>
+                            <span>32 reviews mention it</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desserts -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 card-hover reveal">
+                    <div class="relative h-56">
+                        <img src="https://picsum.photos/seed/red-velvet-cake/400/300" alt="Desserts" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-pink-500 px-3 py-1 rounded-full text-sm font-bold">
+                            Desserts
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">Red Velvet / Blue Velvet</h3>
+                            <span class="text-xl font-bold text-soul-400">$</span>
+                        </div>
+                        <p class="text-slate-400 mb-4">Homemade red or blue velvet cake, the perfect ending to your meal.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-pink-400"></i>
+                            <span>15+ mentions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block text-soul-400 font-semibold text-sm tracking-widest uppercase mb-4">Real Testimonials</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
+                    What Our <span class="text-ocean-400">Customers</span> Say
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-slate-800 rounded-3xl p-8 border border-white/10 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6 leading-relaxed italic">
+                        "The food was delicious. I want to come back for the cornbread! They seasoned and fried my catfish to perfection. I read the reviews about bad service, but our cashier was nice and attentive."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-soul-400 to-ocean-500 flex items-center justify-center font-bold">
+                            LB
+                        </div>
+                        <div>
+                            <span class="font-semibold">lashona birks</span>
+                            <span class="block text-sm text-slate-400">2 weeks ago</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="bg-slate-800 rounded-3xl p-8 border border-white/10 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6 leading-relaxed italic">
+                        "The turkey wings with rice are 100% recommendable. Full of flavor and cooked just right! The greens were pretty good, but a little sweeter than I like."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-ocean-400 to-soul-500 flex items-center justify-center font-bold">
+                            BH
+                        </div>
+                        <div>
+                            <span class="font-semibold">Brianna H</span>
+                            <span class="block text-sm text-slate-400">1 year ago</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="bg-slate-800 rounded-3xl p-8 border border-white/10 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6 leading-relaxed italic">
+                        "I give this place a 10 out of 10 because everything was perfect. The food was hot, seasoned and cooked to perfection. If you are in Tampa do not pass this place up. Great hospitality and Tampa typical food."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-soul-400 to-pink-500 flex items-center justify-center font-bold">
+                            KS
+                        </div>
+                        <div>
+                            <span class="font-semibold">Kymberly Spady-Grove</span>
+                            <span class="block text-sm text-slate-400">6 months ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="inline-block text-ocean-400 font-semibold text-sm tracking-widest uppercase mb-4">Find Us</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-8">
+                        Visit Us in <span class="gradient-text">Tampa</span>
+                    </h2>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-ocean-500/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-ocean-400"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold text-lg">Address</span>
+                                <span class="block text-slate-400">2714 E Lake Ave, Tampa, FL 33610</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-soul-500/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="star" class="w-6 h-6 text-soul-400"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold text-lg">Rating</span>
+                                <span class="block text-slate-400">4.2 Stars · 801 Reviews on Google</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.google.com/maps/place/Ladies+of+the+Sea+%26+Soulfood/@27.9811862,-82.4291465,15z" target="_blank" class="inline-flex items-center gap-2 bg-gradient-to-r from-ocean-500 to-ocean-600 hover:from-ocean-400 hover:to-ocean-500 px-6 py-3 rounded-full font-semibold transition-all hover:scale-105">
+                        <i data-lucide="navigation" class="w-5 h-5"></i>
+                        Open in Google Maps
+                    </a>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-slate-900 rounded-3xl overflow-hidden border border-white/10 h-full min-h-[400px]">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3515.9628!2d-82.4313353!3d27.9811862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c2c5cc8a44d513%3A0x18dc1202f1231808!2sLadies%20of%20the%20Sea%20%26%20Soulfood!5e0!3m2!1ses!2sus!4v1700000000000!5m2!1ses!2sus"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; min-height: 400px;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ocean-400 to-soul-500 flex items-center justify-center">
+                        <i data-lucide="waves" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold">Ladies of the Sea & Soulfood</span>
+                        <span class="block text-xs text-slate-400">Black-Owned Business · Tampa, FL</span>
+                    </div>
+                </div>
+                
+                <p class="text-slate-500 text-sm">
+                    © 2024 Ladies of the Sea & Soulfood. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        revealOnScroll();
+        window.addEventListener('scroll', revealOnScroll);
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
